@@ -3,10 +3,15 @@
 export LC_ALL=ru_RU.UTF-8
 export LANG=ru_RU.UTF-8
 export LANGUAGE=ru_RU.UTF-8
+export PATH=alpha-tessera-base/bin:$PATH
+
+alpha-tessera-base --help
 
 pushd /etc/ImageMagick-* > /dev/null
 sudo sed -i -e s:'</policymap>':"  <policy domain="\""coder"\"" rights="\""read | write"\"" pattern="\""EPS"\"" />\n  <policy domain="\""coder"\"" rights="\""read | write"\"" pattern="\""PDF"\"" />\n</policymap>": policy.xml
 popd > /dev/null
+
+
 
 find -iname '*.uml' -print0 | xargs -r --null -n 1 java -jar plantuml.jar
 find -iname '*.png' | while read i; do
