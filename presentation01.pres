@@ -1,0 +1,22 @@
+OUTPUT presentation.pdf
+TITLE RU [ "Метаэмпирические основы архитектурных принципов социального выбора операционных систем" ]
+AUTHORS Туксов Л. Т.
+INSTITUTE Институт прикладной математики и компьютерных наук ТГУ
+DATE 1 апреля 2026 г.
+
+FRAME BEGIN
+TITLE Актуальность задачи и предметная область
+FRAME END
+
+
+FRAME BEGIN PLANTUML
+TITLE Исследуемая схема социальных отношений
+
+actor "True-линуксоид" as lu
+actor "Обычный пользователь\nMicrosoft Windows" as wu
+
+cloud "Облачное хранилище\nфоток с iPhone" as photo
+
+wu --> photo : "Обычно только заливают,\nскачивать потом уже нет времени"
+
+FRAME END
