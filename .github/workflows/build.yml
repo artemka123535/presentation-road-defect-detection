@@ -23,4 +23,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: out
-          path: *.pdf
+          path: presentation01.pdf
