@@ -11,7 +11,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install LaTeX
-        run: sudo apt-get update && sudo apt-get install texlive-full default-jre imagemagick wget gnuplot ghostscript poppler-utils  graphviz locales locales-all     && wget -q -O plantuml.jar https://github.com/plantuml/plantuml/releases/download/v1.2024.6/plantuml-1.2024.6.jar && sudo sed -i '/ru_RU.UTF-8/s/^# //g' /etc/locale.gen && sudo locale-gen
+        run: sudo apt-get update && sudo apt-get install texlive-full default-jre imagemagick wget gnuplot ghostscript poppler-utils  graphviz locales locales-all     && sudo sed -i '/ru_RU.UTF-8/s/^# //g' /etc/locale.gen && sudo locale-gen
+
+      - name: Install PlantUML
+        run: wget -q -O native-plantuml-linux-amd64.zip https://github.com/plantuml/plantuml/releases/download/v1.2026.10/native-plantuml-linux-amd64-1.2026.10.zip && mkdir -p plantuml && unzip -q native-plantuml-linux-amd64.zip -d plantuml && rm -f native-plantuml-linux-amd64.zip
 
       - name: Install Alpha Tessera
         run: wget -q -O alpha-tessera-base.tar https://github.com/marigostra/atessera-base/releases/download/0.3/alpha-tessera-base.tar && tar -xf alpha-tessera-base.tar -C .
@@ -24,3 +27,4 @@ jobs:
         with:
           name: out
           path: presentation01.pdf
+
