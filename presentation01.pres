@@ -47,7 +47,7 @@ $$ D_{\text{Linux}}(t) = D_0 \cdot e^{-\lambda t}, \qquad \lambda > 0 $$
 FRAME END
 
 
-FRAME BEGIN LISTING
+FRAME BEGIN PLANTUML
 TITLE Исследуемая схема социальных отношений
 
 actor "True-линуксоид" as lu
