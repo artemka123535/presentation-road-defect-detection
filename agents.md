@@ -21,6 +21,10 @@ Supported header lines:
 - `TITLE RU [ "value", "value", ... ]` — presentation title. `RU` is the
   language tag. The square brackets contain a list of one or more
   double-quoted strings separated by commas. Each string inside of the square brackets go as a separate paragraph of the title.
+- `AUTHORS <text>` — presentation author or authors. This is a free-form
+  single line and is optional.
+- `INSTITUTE <text>` — presentation institute or organization. This is a
+  free-form single line and is optional.
 - `DATE <text>` — presentation date. This is a free-form single line and is
   optional.
 
@@ -29,14 +33,20 @@ The header lines follow this order:
 ```
 OUTPUT <filename>
 TITLE RU [ "...", "...", "..." ]
+AUTHORS <text>
+INSTITUTE <text>
 DATE <text>
 ```
+
+`AUTHORS`, `INSTITUTE`, and `DATE` are optional and may be omitted.
 
 Example skeleton:
 
 ```
 OUTPUT presentation-example.pdf
 TITLE RU [ "Short title", "Course name", "Report 1" ]
+AUTHORS Linus Torvalds
+INSTITUTE Moscow State University
 DATE 01 January 2026
 ```
 
@@ -383,7 +393,8 @@ FRAME END
 
 ## 12. Summary of structural rules
 
-- The file starts with `OUTPUT`, and `TITLE` lines; `DATE` is optional.
+- The file starts with `OUTPUT`, and `TITLE` lines; `AUTHORS`, `INSTITUTE`,
+  and `DATE` are optional.
 - A presentation is a sequence of frames.
 - Each frame starts with `FRAME BEGIN` and ends with `FRAME END`.
 - `FRAME BEGIN` may declare a kind: `LISTING`, `PLANTUML`, `METAPOST`, or
@@ -394,3 +405,4 @@ FRAME END
 - `[!]`, `[ex]`, `[fig]`, and `[||]` are block markers.
 - `>> [NN%]` opens a table column; `>>>` denotes column content.
 - Raw frame bodies are passed verbatim to their respective renderers.
+
