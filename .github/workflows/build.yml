@@ -25,7 +25,7 @@ jobs:
         run: wget -q -O alpha-tessera-base.tar https://github.com/marigostra/atessera-base/releases/download/0.3/alpha-tessera-base.tar && tar -xf alpha-tessera-base.tar -C .
 
       - name: Compile LaTeX document
-        run: ./.github/scripts/build.sh
+        run: chmod 755 ./.github/scripts/build.sh && ./.github/scripts/build.sh
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
