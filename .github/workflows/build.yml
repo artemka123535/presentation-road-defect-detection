@@ -6,6 +6,10 @@ on:
 
 permissions:
   contents: write
+<<<<<<< HEAD
+=======
+  actions: read
+>>>>>>> templ/master
 
 jobs:
   build:
@@ -22,10 +26,19 @@ jobs:
         run: wget -q -O native-plantuml-linux-amd64.zip https://github.com/plantuml/plantuml/releases/download/v1.2026.10/native-plantuml-linux-amd64-1.2026.10.zip && mkdir -p plantuml && unzip -q native-plantuml-linux-amd64.zip -d plantuml && rm -f native-plantuml-linux-amd64.zip
 
       - name: Install Alpha Tessera
-        run: wget -q -O alpha-tessera-base.tar https://github.com/marigostra/atessera-base/releases/download/0.3/alpha-tessera-base.tar && tar -xf alpha-tessera-base.tar -C .
+        run: wget -q -O alpha-tessera-base.tar https://github.com/marigostra/atessera-base/releases/download/0.4/alpha-tessera-base.tar && tar -xf alpha-tessera-base.tar -C .
 
       - name: Compile LaTeX document
+<<<<<<< HEAD
         run: chmod 755 ./.github/scripts/build.sh && ./.github/scripts/build.sh
+=======
+        env:
+          LC_ALL: ru_RU.UTF-8
+          LANG: ru_RU.UTF-8
+          LANGUAGE: ru_RU.UTF-8
+        run: |
+          PATH="$GITHUB_WORKSPACE/alpha-tessera-base/bin:$GITHUB_WORKSPACE/plantuml:$PATH" ./.github/scripts/build.sh
+>>>>>>> templ/master
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
