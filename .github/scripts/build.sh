@@ -6,6 +6,7 @@ popd > /dev/null
 
 if [ ! -r presentation01.pres]; then
     alpha-tessera-base pres presentation01.pres.ex
+    exit 0
 fi
 
 alpha-tessera-base pres presentation01.pres
