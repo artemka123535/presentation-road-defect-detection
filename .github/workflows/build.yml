@@ -25,7 +25,7 @@ jobs:
           LANG: ru_RU.UTF-8
           LANGUAGE: ru_RU.UTF-8
         run: |
-          PATH="$GITHUB_WORKSPACE/alpha-tessera-base/bin:$GITHUB_WORKSPACE/plantuml:$PATH" ./scripts/build.sh
+          PATH="$GITHUB_WORKSPACE/alpha-tessera-base/bin:$GITHUB_WORKSPACE/plantuml:$PATH" ./.github/scripts/build.sh && ./.github/scripts/build.sh
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
