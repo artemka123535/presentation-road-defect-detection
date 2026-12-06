@@ -17,7 +17,7 @@ jobs:
         run: wget -q -O native-plantuml-linux-amd64.zip https://github.com/plantuml/plantuml/releases/download/v1.2026.10/native-plantuml-linux-amd64-1.2026.10.zip && mkdir -p plantuml && unzip -q native-plantuml-linux-amd64.zip -d plantuml && rm -f native-plantuml-linux-amd64.zip
 
       - name: Install Alpha Tessera
-        run: wget -q -O alpha-tessera-base.tar https://github.com/marigostra/atessera-base/releases/download/0.3/alpha-tessera-base.tar && tar -xf alpha-tessera-base.tar -C .
+        run: wget -q -O alpha-tessera-base.tar https://github.com/marigostra/atessera-base/releases/download/0.4/alpha-tessera-base.tar && tar -xf alpha-tessera-base.tar -C .
 
       - name: Compile LaTeX document
         env:
