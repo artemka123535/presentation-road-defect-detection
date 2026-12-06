@@ -1,6 +1,12 @@
 on:
   push:
     branches: [master]
+    tags:
+      - '*'
+
+permissions:
+  contents: write
+  actions: read
 
 jobs:
   build:
@@ -32,4 +38,22 @@ jobs:
         with:
           name: out
           path: presentation01.pdf
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: out
+          path: .
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          files: presentation01.pdf
 
