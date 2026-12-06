@@ -51,9 +51,10 @@ jobs:
           name: out
           path: .
 
-      - name: Create release
+      - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
           files: presentation01.pdf
 
