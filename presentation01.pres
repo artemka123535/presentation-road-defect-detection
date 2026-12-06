@@ -142,8 +142,6 @@ TITLE Заключение и план работы
 FRAME END
 
 FRAME BEGIN
-$$
-\text{\huge\textbf{Спасибо за внимание!}}
-$$
+$$ \text{\huge\textbf{Спасибо за внимание!}} $$
 FRAME END
 
