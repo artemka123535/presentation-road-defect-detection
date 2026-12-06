@@ -6,10 +6,7 @@ on:
 
 permissions:
   contents: write
-<<<<<<< HEAD
-=======
   actions: read
->>>>>>> templ/master
 
 jobs:
   build:
@@ -29,16 +26,12 @@ jobs:
         run: wget -q -O alpha-tessera-base.tar https://github.com/marigostra/atessera-base/releases/download/0.4/alpha-tessera-base.tar && tar -xf alpha-tessera-base.tar -C .
 
       - name: Compile LaTeX document
-<<<<<<< HEAD
-        run: chmod 755 ./.github/scripts/build.sh && ./.github/scripts/build.sh
-=======
         env:
           LC_ALL: ru_RU.UTF-8
           LANG: ru_RU.UTF-8
           LANGUAGE: ru_RU.UTF-8
         run: |
           PATH="$GITHUB_WORKSPACE/alpha-tessera-base/bin:$GITHUB_WORKSPACE/plantuml:$PATH" ./.github/scripts/build.sh
->>>>>>> templ/master
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
